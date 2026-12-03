@@ -1,8 +1,13 @@
 # The pinned actions of the CI workflow stay current: once a month a pull request with the new commit SHAs (merged only
-# by the maintainer after a look).
+# by the maintainer after a look). All action bumps come grouped in one pull request, so the parts of one action that
+# must share a version (codeql-action init/analyze/upload-sarif) never arrive split and red.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
